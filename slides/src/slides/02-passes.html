@@ -1,0 +1,34 @@
+<section class="slide" id="s2">
+  <div class="left">
+    <h2 data-enter>Two ElevenLabs passes: <span class="mk">fast,</span> then exact.</h2>
+    <div class="pass" data-enter style="--t:.3">
+      <b>Scribe v2 Realtime</b>
+      <span>words on screen while the doctor talks</span>
+    </div>
+    <div class="pass" data-enter style="--t:.55">
+      <b>Scribe v2</b>
+      <span>exact words, a timestamp on each one</span>
+    </div>
+    <p class="big" data-enter style="--t:.8"><span class="num"><span class="count" data-to="1.6" data-dec="1" data-suf=" s">1.6 s</span></span> from last word to final</p>
+  </div>
+  <div class="phones">
+    <div class="phone wiggle" style="--r:-4deg;--t:.15"><img src="../assets/img/draft.png" alt="Live draft transcript"></div>
+    <i class="conn draw" style="--t:.5;--d:.35s"></i>
+    <div class="phone wiggle" style="--r:3deg;--t:.45"><img src="../assets/img/final.png" alt="Final transcript with tags"></div>
+  </div>
+  <aside class="notes"><b>Say</b>Sollu listens twice with ElevenLabs. Scribe v2 Realtime puts a draft on screen while the doctor is still talking: you can see it guess, and the drug names already light up. When the doctor stops, Scribe v2 replaces the draft with the exact words and a timestamp on every word, in about a second and a half. Mandarin, Tamil and Hindi, mixed with English.</aside>
+</section>
+
+<style>
+#s2{--field:var(--f2);display:grid;grid-template-columns:1fr 780px;gap:40px;align-items:center}
+#s2 h2{font-size:80px;line-height:1.06}
+#s2 .pass{margin-top:36px;padding:26px 32px;border-radius:var(--r-card);background:rgba(255,255,255,.12);box-shadow:0 0 0 1px var(--on-line) inset;display:flex;flex-direction:column;gap:8px}
+#s2 .pass b{font-size:44px;color:#fff;letter-spacing:-.02em}
+#s2 .pass span{font-size:30px;color:var(--on-2)}
+#s2 .big{margin-top:44px;font-size:32px;color:var(--on-2)}
+#s2 .big .num{font-size:110px;color:#fff;margin-right:14px}
+#s2 .phones{display:flex;align-items:center;justify-content:center;gap:28px}
+#s2 .phone{--w:340px;transform:rotate(var(--r))}
+#s2 .phone>img{transform:scale(1.05);transform-origin:50% 0}
+#s2 .phones .conn{color:#fff;opacity:.85;min-width:40px;height:3px}
+</style>

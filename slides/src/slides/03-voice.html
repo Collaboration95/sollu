@@ -1,0 +1,29 @@
+<section class="slide" id="s3">
+  <h2 data-enter>Every medicine line, in the doctor's own voice.</h2>
+  <div class="flow">
+    <div class="step card" data-enter style="--t:.2"><b>Doctor talks</b><span>one recording</span></div>
+    <i class="conn draw" style="--t:.4"></i>
+    <div class="step card" data-enter style="--t:.5"><b>Word timestamps</b><span>ElevenLabs Scribe v2</span></div>
+    <i class="conn draw" style="--t:.7"></i>
+    <div class="step card" data-enter style="--t:.8"><b>One clip per line</b><span class="note">▶ Metformin 500 · 晚上饭后</span></div>
+  </div>
+  <div class="after">
+    <div class="pill on-field" data-enter style="--t:1.0">She asks by voice</div>
+    <div class="pill on-field" data-enter style="--t:1.1">9 PM voice check-in</div>
+    <div class="pill on-field" data-enter style="--t:1.2">“有点头晕” → doctor's follow-up list</div>
+  </div>
+  <aside class="notes"><b>Say</b>Because every word has a timestamp, Sollu cuts the doctor's own recording into one short clip per medicine. No synthetic voice: Mdm Tan hears her doctor. She can ask "before food or after?" by voice, Sollu checks in at 9 PM, and when she says she's a bit dizzy it lands on the doctor's follow-up list.<b>Do</b>Switch to the live demo after this slide.</aside>
+</section>
+
+<style>
+#s3{--field:var(--f3);display:flex;flex-direction:column;justify-content:center}
+#s3 h2{font-size:92px;line-height:1.06;max-width:1500px}
+#s3 .flow{display:grid;grid-template-columns:1fr 90px 1fr 90px 1.25fr;align-items:center;gap:18px;margin-top:100px}
+#s3 .step{padding:44px 40px;display:flex;flex-direction:column;gap:12px}
+#s3 .step b{font-size:54px;letter-spacing:-.03em}
+#s3 .step span{font-size:32px;color:var(--ink-2)}
+#s3 .step .note{display:inline-block;align-self:flex-start;background:var(--voice);color:var(--voice-ink);font-weight:700;border-radius:999px;padding:8px 18px}
+#s3 .flow .conn{color:#fff;opacity:.85;height:3px}
+#s3 .after{display:flex;gap:22px;margin-top:90px;flex-wrap:wrap}
+#s3 .after .pill{font-size:36px;padding:20px 32px}
+</style>

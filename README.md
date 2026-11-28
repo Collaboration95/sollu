@@ -15,9 +15,11 @@ Built for the **ElevenLabs track of the AI Voice Hackathon, Singapore**. Languag
 
 ## Slides
 
-8-slide pitch deck: [`deck/sollu-deck.pdf`](deck/sollu-deck.pdf) (HTML: [`deck/index.html`](deck/index.html), 90-second script: [`deck/SCRIPT.md`](deck/SCRIPT.md)).
+**Presentation (5 slides):** https://collaboration95.github.io/sollu/slides/ (→ / click to advance, `n` for notes, `f` fullscreen) · PDF: [`slides/out/deck.pdf`](slides/out/deck.pdf)
 
-![Slide: the doctor just talks; Scribe v2 Realtime live draft, final in ~1.5 s, tap-to-fix cards](assets/readme/deck-moment.png)
+![The 5 slides](slides/out/sheet.png)
+
+Longer 8-slide deck with a 90-second script: [`deck/sollu-deck.pdf`](deck/sollu-deck.pdf), [`deck/SCRIPT.md`](deck/SCRIPT.md).
 
 ---
 
