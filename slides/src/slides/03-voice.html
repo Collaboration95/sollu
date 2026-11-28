@@ -1,29 +1,89 @@
 <section class="slide" id="s3">
   <h2 data-enter>Every medicine line, in the doctor's own voice.</h2>
-  <div class="flow">
-    <div class="step card" data-enter style="--t:.2"><b>Doctor talks</b><span>one recording</span></div>
-    <i class="conn draw" style="--t:.4"></i>
-    <div class="step card" data-enter style="--t:.5"><b>Word timestamps</b><span>ElevenLabs Scribe v2</span></div>
-    <i class="conn draw" style="--t:.7"></i>
-    <div class="step card" data-enter style="--t:.8"><b>One clip per line</b><span class="note">▶ Metformin 500 · 晚上饭后</span></div>
+  <div class="tape card" data-enter style="--t:.1">
+    <div class="cap">The doctor's recording · ElevenLabs Scribe v2 times every word</div>
+    <svg class="wave" viewBox="0 0 1600 300" aria-hidden="true">
+      <g class="segs"></g>
+      <g class="bars"></g>
+      <g class="ticks"></g>
+    </svg>
   </div>
-  <div class="after">
-    <div class="pill on-field" data-enter style="--t:1.0">She asks by voice</div>
-    <div class="pill on-field" data-enter style="--t:1.1">9 PM voice check-in</div>
-    <div class="pill on-field" data-enter style="--t:1.2">“有点头晕” → doctor's follow-up list</div>
+  <div class="drops">
+    <div class="drop" style="left:var(--c1)">
+      <i class="stem draw v" style="--t:1.0;--d:.2s"></i>
+      <div class="note pop" style="--t:1.15;--o:50% 0"><span class="play">▶</span><b>Amlodipine 5</b><span class="w">早上</span><svg class="mini" viewBox="0 0 90 30"><path d="M3 12v6M12 6v18M21 10v10M30 3v24M39 9v12M48 5v20M57 11v8M66 7v16M75 12v6M84 9v12"/></svg></div>
+    </div>
+    <div class="drop" style="left:var(--c2)">
+      <i class="stem draw v" style="--t:1.1;--d:.2s"></i>
+      <div class="note pop" style="--t:1.25;--o:50% 0"><span class="play">▶</span><b>Metformin 500</b><span class="w">晚上饭后</span><svg class="mini" viewBox="0 0 90 30"><path d="M3 10v10M12 4v22M21 8v14M30 11v8M39 3v24M48 7v16M57 12v6M66 5v20M75 9v12M84 12v6"/></svg></div>
+    </div>
   </div>
-  <aside class="notes"><b>Say</b>Because every word has a timestamp, Sollu cuts the doctor's own recording into one short clip per medicine. No synthetic voice: Mdm Tan hears her doctor. She can ask "before food or after?" by voice, Sollu checks in at 9 PM, and when she says she's a bit dizzy it lands on the doctor's follow-up list.<b>Do</b>Switch to the live demo after this slide.</aside>
+  <aside class="notes"><b>Say</b>Because every word has a timestamp, Sollu cuts the doctor's own recording into one short clip per medicine. No synthetic voice: Mdm Tan hears her own doctor. She can ask "before food or after?" by voice, and Sollu checks in with her at 9 PM. Let me show you.<b>Do</b>Switch to the live demo.</aside>
 </section>
 
 <style>
-#s3{--field:var(--f3);display:flex;flex-direction:column;justify-content:center}
-#s3 h2{font-size:92px;line-height:1.06;max-width:1500px}
-#s3 .flow{display:grid;grid-template-columns:1fr 90px 1fr 90px 1.25fr;align-items:center;gap:18px;margin-top:100px}
-#s3 .step{padding:44px 40px;display:flex;flex-direction:column;gap:12px}
-#s3 .step b{font-size:54px;letter-spacing:-.03em}
-#s3 .step span{font-size:32px;color:var(--ink-2)}
-#s3 .step .note{display:inline-block;align-self:flex-start;background:var(--voice);color:var(--voice-ink);font-weight:700;border-radius:999px;padding:8px 18px}
-#s3 .flow .conn{color:#fff;opacity:.85;height:3px}
-#s3 .after{display:flex;gap:22px;margin-top:90px;flex-wrap:wrap}
-#s3 .after .pill{font-size:36px;padding:20px 32px}
+#s3{--field:var(--f3);--c1:25%;--c2:72%}
+#s3 h2{font-size:92px;line-height:1.06}
+#s3 .tape{margin-top:64px;padding:34px 40px 18px;background:linear-gradient(180deg,#FFF9EE,#FFF3DF)}
+#s3 .cap{font-size:26px;font-weight:600;color:#6B5F52;margin-bottom:10px}
+#s3 .wave{display:block;width:100%;height:auto}
+#s3 .wave .bar{fill:#6E4A9E;opacity:.3}
+#s3 .wave .bar.in{opacity:1}
+#s3 .wave .seg{fill:#EEDCFF}
+#s3 .wave .tick{stroke:#211A16;stroke-width:2;opacity:.35}
+#s3 .wave text{font:600 28px var(--f);fill:#211A16}
+#s3.play .wave .bars{animation:s3-sweep .65s cubic-bezier(.3,.6,.3,1) .15s backwards}
+#s3.play .wave .ticks{animation:s3-fade .3s ease .55s backwards}
+#s3.play .wave .segs{animation:s3-fade .35s ease .75s backwards}
+@keyframes s3-sweep{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes s3-fade{from{opacity:0}to{opacity:1}}
+#s3 .drops{position:relative;height:200px;margin:0 40px}
+#s3 .drop{position:absolute;top:0;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center}
+#s3 .stem{display:block;width:3px;height:64px;background:rgba(255,255,255,.85)}
+#s3 .note{display:flex;align-items:center;gap:16px;white-space:nowrap;background:#EEDCFF;color:#3E2A5C;border-radius:999px;padding:20px 34px 20px 20px;font-size:44px;box-shadow:0 18px 36px -18px rgba(10,6,40,.6)}
+#s3 .note .play{display:grid;place-items:center;width:64px;height:64px;border-radius:50%;background:#6E4A9E;color:#fff;font-size:26px;padding-left:4px;box-sizing:border-box}
+#s3 .note b{font-weight:800;letter-spacing:-.02em}
+#s3 .note .w{font-weight:600;color:#6E4A9E}
+#s3 .note .mini{width:90px;height:30px}
+#s3 .note .mini path{stroke:#6E4A9E;stroke-width:4;stroke-linecap:round;opacity:.75}
 </style>
+
+<script>
+{
+const el = document.getElementById('s3')
+const NS = 'http://www.w3.org/2000/svg'
+const g = sel => el.querySelector(sel)
+const mk = (tag, attrs, parent, text) => { const n = document.createElementNS(NS, tag); for (const k in attrs) n.setAttribute(k, attrs[k]); if (text) n.textContent = text; parent.appendChild(n); return n }
+// The doctor's two lines, word by word as Scribe returned them: [word, relative length, which medicine line].
+const words = [
+  ['Amlodipine', 5, 1], ['five', 2, 1], ['早上', 2.4, 1], ['一粒', 2.2, 1],
+  ['', 2.2, 0],
+  ['Metformin', 4.6, 2], ['five hundred', 5, 2], ['晚上', 2.3, 2], ['饭后', 2.3, 2], ['一粒', 2.2, 2],
+]
+const X0 = 20, X1 = 1580, BAR = 11, GAP = 4, TOP = 14, MID = 112, AMP = 96
+const total = words.reduce((s, w) => s + w[1], 0)
+let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647
+let x = X0
+const segs = {}
+for (const [w, len, seg] of words) {
+  const wx0 = x, wx1 = x + (X1 - X0) * len / total
+  if (seg) {
+    segs[seg] = segs[seg] || [wx0, wx1]; segs[seg][1] = wx1
+    mk('line', { class: 'tick', x1: wx0, x2: wx0, y1: MID + AMP + 8, y2: MID + AMP + 26 }, g('.ticks'))
+    mk('text', { x: wx0 + 6, y: MID + AMP + 54 }, g('.ticks'), w)
+  }
+  for (let bx = wx0 + 3; bx + BAR < wx1 - 3; bx += BAR + GAP) {
+    const u = (bx - wx0) / (wx1 - wx0)
+    const env = seg ? Math.pow(Math.sin(Math.PI * u), 0.6) : 0.05
+    const h = Math.max(6, AMP * 2 * env * (0.45 + 0.55 * rnd()))
+    mk('rect', { class: seg ? 'bar in' : 'bar', x: bx, y: MID - h / 2, width: BAR, height: h, rx: BAR / 2 }, g('.bars'))
+  }
+  x = wx1
+}
+for (const k in segs) {
+  const [a, b] = segs[k]
+  mk('rect', { class: 'seg', x: a - 4, y: TOP - 4, width: b - a + 8, height: AMP * 2 + 8, rx: 18 }, g('.segs'))
+  el.style.setProperty(k === '1' ? '--c1' : '--c2', (((a + b) / 2) / 1600 * 100).toFixed(2) + '%')
+}
+}
+</script>

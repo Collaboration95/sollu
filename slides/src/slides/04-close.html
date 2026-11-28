@@ -1,29 +1,39 @@
 <section class="slide" id="s4">
   <div class="left">
-    <h2 data-enter>Medicine time, in the <span class="mk">doctor's voice.</span></h2>
-    <div class="langs">
-      <div class="lang" data-enter style="--t:.25"><b>中文</b><span>+ English</span></div>
-      <div class="lang" data-enter style="--t:.35"><b>தமிழ்</b><span>+ English</span></div>
-      <div class="lang" data-enter style="--t:.45"><b>हिन्दी</b><span>+ English</span></div>
+    <h2 data-enter>Said once at noon.<br><span class="mk">Heard again</span> at 9 PM.</h2>
+    <div class="langs" data-enter style="--t:.3"><b>中文</b><i>·</i><b>தமிழ்</b><i>·</i><b>हिन्दी</b><span>+ English</span></div>
+    <p class="repo" data-enter style="--t:.5">github.com/Collaboration95/sollu</p>
+  </div>
+  <div class="right rise" style="--t:.25">
+    <div class="qrwrap">
+      <div class="qr"><img src="../assets/img/qr.svg" alt="QR code: 18-138-63-240.sslip.io"></div>
+      <svg class="m" viewBox="0 -2 122 106" aria-hidden="true">
+        <defs><clipPath id="s4L"><rect x="0" y="0" width="60" height="120"/></clipPath></defs>
+        <path d="M30 78 L20 100 L50 80 Z" fill="#F4A62A" stroke="#211A16" stroke-width="3" stroke-linejoin="round"/>
+        <rect x="8" y="16" width="104" height="66" rx="33" fill="#FCE7BF" stroke="#211A16" stroke-width="3"/>
+        <rect x="9.5" y="17.5" width="101" height="63" rx="31.5" fill="#F4A62A" clip-path="url(#s4L)"/>
+        <path d="M24 34 Q 30 26 40 25" stroke="#fff" stroke-width="4" stroke-linecap="round" fill="none" opacity=".6"/>
+        <path d="M42 47 Q47 39 52 47" stroke="#211A16" stroke-width="3.2" fill="none" stroke-linecap="round"/><path d="M68 47 Q73 39 78 47" stroke="#211A16" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+        <path d="M49 55 Q60 69 71 55 Z" fill="#211A16"/>
+        <circle cx="36" cy="58" r="5" fill="#E2603A" opacity=".35"/><circle cx="84" cy="58" r="5" fill="#E2603A" opacity=".35"/>
+      </svg>
     </div>
-    <p class="links" data-enter style="--t:.6">github.com/Collaboration95/sollu</p>
+    <p class="url">18-138-63-240.sslip.io</p>
   </div>
-  <div class="qrwrap rise" style="--t:.3">
-    <div class="qr"><img src="../assets/img/qr.svg" alt="QR code to the live app"></div>
-    <img class="mascot" src="../assets/img/mascot.png" alt="">
-  </div>
-  <aside class="notes"><b>Say</b>Sollu: the doctor talks, the patient hears the plan in the doctor's own voice. Mandarin, Tamil and Hindi, each mixed with English, on ElevenLabs Scribe. It's live: scan the code and try it.</aside>
+  <aside class="notes"><b>Say</b>Sollu: the doctor says it once at noon, and the patient hears it again at 9 PM, in the doctor's own voice. Mandarin, Tamil and Hindi, each mixed with English, on ElevenLabs Scribe. It's live: scan the code and try it.</aside>
 </section>
 
 <style>
-#s4{--field:var(--f4);display:grid;grid-template-columns:1fr 520px;gap:60px;align-items:center}
-#s4 h2{font-size:100px;line-height:1.05}
-#s4 .langs{display:flex;gap:22px;margin-top:64px}
-#s4 .lang{padding:24px 34px;border-radius:var(--r-card);background:rgba(255,255,255,.1);box-shadow:0 0 0 1px var(--on-line) inset;display:flex;align-items:baseline;gap:12px}
-#s4 .lang b{font-size:54px;color:#fff}
-#s4 .lang span{font-size:28px;color:var(--on-2)}
-#s4 .links{margin-top:56px;font:600 34px/1 var(--m);color:var(--on-2)}
-#s4 .qrwrap{position:relative;justify-self:center}
+#s4{--field:var(--f4);display:grid;grid-template-columns:1fr 560px;gap:60px;align-items:center}
+#s4 h2{font-size:100px;line-height:1.06}
+#s4 .langs{display:inline-flex;align-items:baseline;gap:22px;margin-top:70px;padding:24px 36px;border-radius:var(--r-card);background:rgba(255,255,255,.1);box-shadow:0 0 0 1px var(--on-line) inset}
+#s4 .langs b{font-size:58px;color:#fff}
+#s4 .langs i{font-style:normal;font-size:44px;color:var(--on-2)}
+#s4 .langs span{font-size:32px;color:var(--on-2);margin-left:6px}
+#s4 .repo{margin-top:48px;font:600 32px/1 var(--m);color:var(--on-2)}
+#s4 .right{display:flex;flex-direction:column;align-items:center;gap:30px}
+#s4 .qrwrap{position:relative}
 #s4 .qr img{width:420px;height:420px}
-#s4 .mascot{position:absolute;right:-120px;bottom:-90px;width:150px;image-rendering:pixelated;filter:drop-shadow(0 12px 18px rgba(0,0,0,.35))}
+#s4 .m{position:absolute;right:-58px;bottom:-54px;width:150px;overflow:visible;filter:drop-shadow(0 14px 18px rgba(0,0,0,.35));transform:rotate(-8deg)}
+#s4 .url{font:700 32px/1 var(--m);color:#fff;margin:14px 0 0}
 </style>

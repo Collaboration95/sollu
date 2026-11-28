@@ -1,0 +1,37 @@
+SOLLU · LIKELY QUESTIONS
+
+1. Which ElevenLabs products does it use?
+   - Scribe v2 Realtime (WebSocket) for the live draft while the doctor talks.
+   - Scribe v2 for the final words with per-word timestamps.
+   - eleven_v3 voices for the recorded demo clips only.
+   Answer: two Scribe passes, fast then exact; the timestamps are what let us cut the doctor's own voice.
+
+2. Why two transcription passes?
+   1. Realtime gives words on screen in about a second, so the doctor sees it is listening.
+   2. The batch pass is more accurate and gives word timestamps.
+   3. The final replaces the draft; only the final feeds the prescription.
+   Answer: speed for the doctor, accuracy for the patient.
+
+3. Is the patient hearing a synthetic voice?
+   Answer: no. Each medicine clip is cut from the doctor's own recording using Scribe's word timestamps.
+
+4. How does code-mixed speech work, like Mandarin with English drug names?
+   Answer: Scribe handles the mix in one pass; we send the language hint (zho, tam, hin) and it keeps English drug names in English.
+
+5. What turns the transcript into a prescription?
+   Answer: OpenAI gpt-5-mini with a strict schema, then rule checks: drug names are matched to a known list, odd doses are flagged, and the doctor taps to fix before sending.
+
+6. What if it mishears a drug?
+   Answer: the card turns amber with "did you mean", and nothing reaches the patient until the doctor taps Send.
+
+7. What does the 9 PM check-in do?
+   Answer: it plays the doctor's clip, the patient replies by voice, Sollu logs the dose and flags symptoms such as dizziness on the doctor's follow-up list. Chest pain or breathing trouble gets the emergency number at once (995 in Singapore, 108 in India).
+
+8. How fast is it?
+   Answer: the final transcript arrives about 1.5 s after the doctor stops; the on-screen badge shows the measured time every run.
+
+9. Where are the keys?
+   Answer: on our server only. The browser gets a single-use ElevenLabs token for the realtime socket.
+
+10. Is it live?
+    Answer: yes, https://18-138-63-240.sslip.io, code at github.com/Collaboration95/sollu.

@@ -1,0 +1,33 @@
+SOLLU · PITCH SCRIPT (about 60 seconds of slides, then the live demo)
+
+(slide 0, press once to play the logo, done by 0:05)
+Hi, this is Sollu. Sollu means "say it" in Tamil.
+
+(slide 1, done by 0:20)
+In clinics in Singapore and India, the doctor explains the plan in two languages at once: Mandarin, Tamil or Hindi, mixed with English. Mdm Tan is 70. By 9 PM she is home and can't remember: was the night tablet before food or after? Sollu turns what the doctor said into a plan she can listen to.
+
+(slide 2, done by 0:40)
+Sollu listens twice with ElevenLabs. Scribe v2 Realtime puts a draft on screen while the doctor is still talking. You can see it guess, and the drug names already light up. When the doctor stops, Scribe v2 replaces the draft with the exact words and a timestamp on every word, about a second and a half later.
+
+(slide 3, done by 0:55)
+Because every word has a timestamp, we cut the doctor's own recording into one clip per medicine. No synthetic voice: Mdm Tan hears her own doctor. She can ask "before food or after?" by voice, Sollu checks in with her at 9 PM, and when she says she feels a bit dizzy, it lands on the doctor's follow-up list.
+Let me show you.
+
+(switch to the live demo: https://18-138-63-240.sslip.io in Chrome)
+(pick 中文 + English, press "Play the clip" on the doctor card)
+(point at the grey draft while it plays) This is Scribe Realtime, live. Watch it correct itself.
+(point at the badge when the final lands) Scribe v2, exact words, about a second and a half.
+(on the cards) The plan, from the doctor's words. Tap Send.
+(on the patient phone) The doctor's own voice, one clip per medicine.
+(patient card, "Play the clip" for the question) She asks before food or after, and hears the doctor's answer.
+(» 9 PM, then the reply clip) The check-in. "有点头晕", a bit dizzy.
+(doctor phone, Follow-ups) And it's on the doctor's list.
+
+(slide 4, close, done by the end)
+Sollu: the doctor talks, the patient hears the plan in the doctor's own voice. Mandarin, Tamil and Hindi, each mixed with English. It's live: scan the code and try it.
+
+IF YOU'RE RUNNING LONG
+Skip slide 3's spoken part and say it during the demo instead. In the demo, skip the patient question and go straight to » 9 PM.
+
+KEYS
+→, Space or click: next. ←: back. 0: empty intro. 1–4: jump to a slide. n: speaker notes. f: fullscreen.

@@ -1,34 +1,40 @@
 <section class="slide" id="s2">
   <div class="left">
-    <h2 data-enter>Two ElevenLabs passes: <span class="mk">fast,</span> then exact.</h2>
-    <div class="pass" data-enter style="--t:.3">
-      <b>Scribe v2 Realtime</b>
-      <span>words on screen while the doctor talks</span>
+    <h2 data-enter>ElevenLabs hears it twice: live, then exact.</h2>
+    <div class="fix" data-enter style="--t:.35">
+      <span class="draft strike" style="--t:.9">Houtmedum 10，</span>
+      <i class="conn draw" style="--t:1.0;--d:.25s"></i>
+      <span class="final pop" style="--t:1.15">好，Madam Tan，</span>
     </div>
-    <div class="pass" data-enter style="--t:.55">
-      <b>Scribe v2</b>
-      <span>exact words, a timestamp on each one</span>
-    </div>
-    <p class="big" data-enter style="--t:.8"><span class="num"><span class="count" data-to="1.6" data-dec="1" data-suf=" s">1.6 s</span></span> from last word to final</p>
+    <p class="big" data-enter style="--t:.6"><span class="num"><span class="count" data-to="1.6" data-dec="1" data-suf=" s">1.6 s</span></span> from the last word to exact</p>
   </div>
   <div class="phones">
-    <div class="phone wiggle" style="--r:-4deg;--t:.15"><img src="../assets/img/draft.png" alt="Live draft transcript"></div>
-    <i class="conn draw" style="--t:.5;--d:.35s"></i>
-    <div class="phone wiggle" style="--r:3deg;--t:.45"><img src="../assets/img/final.png" alt="Final transcript with tags"></div>
+    <figure class="rise" style="--t:.1">
+      <div class="phone" style="--r:-3deg"><img src="../assets/img/draft.png" alt="Live draft transcript"></div>
+      <figcaption><b>Scribe v2 Realtime</b>while the doctor talks</figcaption>
+    </figure>
+    <figure class="rise" style="--t:.3">
+      <div class="phone" style="--r:2deg"><img src="../assets/img/final.png" alt="Final transcript with tags"></div>
+      <figcaption><b>Scribe v2</b>exact, every word timed</figcaption>
+    </figure>
   </div>
-  <aside class="notes"><b>Say</b>Sollu listens twice with ElevenLabs. Scribe v2 Realtime puts a draft on screen while the doctor is still talking: you can see it guess, and the drug names already light up. When the doctor stops, Scribe v2 replaces the draft with the exact words and a timestamp on every word, in about a second and a half. Mandarin, Tamil and Hindi, mixed with English.</aside>
+  <aside class="notes"><b>Say</b>Sollu listens twice with ElevenLabs. Scribe v2 Realtime puts a draft on screen while the doctor is still talking. Here it first heard "Houtmedum 10", and the drug names already light up. When the doctor stops, Scribe v2 replaces the draft with the exact words, "好, Madam Tan", and a timestamp on every word, about a second and a half later.</aside>
 </section>
 
 <style>
-#s2{--field:var(--f2);display:grid;grid-template-columns:1fr 780px;gap:40px;align-items:center}
-#s2 h2{font-size:80px;line-height:1.06}
-#s2 .pass{margin-top:36px;padding:26px 32px;border-radius:var(--r-card);background:rgba(255,255,255,.12);box-shadow:0 0 0 1px var(--on-line) inset;display:flex;flex-direction:column;gap:8px}
-#s2 .pass b{font-size:44px;color:#fff;letter-spacing:-.02em}
-#s2 .pass span{font-size:30px;color:var(--on-2)}
-#s2 .big{margin-top:44px;font-size:32px;color:var(--on-2)}
-#s2 .big .num{font-size:110px;color:#fff;margin-right:14px}
-#s2 .phones{display:flex;align-items:center;justify-content:center;gap:28px}
+#s2{--field:var(--f2);display:grid;grid-template-columns:1fr 790px;gap:30px;align-items:center}
+#s2 h2{font-size:78px;line-height:1.06}
+#s2 .fix{display:flex;align-items:center;gap:22px;margin-top:64px;font-size:46px;line-height:1.2;white-space:nowrap}
+#s2 .fix .draft{font-style:italic;color:rgba(255,255,255,.62)}
+#s2 .fix .conn{color:#fff;opacity:.8;min-width:56px;height:3px}
+#s2 .fix .final{background:var(--cream);color:#211A16;border-radius:22px;padding:10px 22px;box-shadow:var(--sh-card);--o:0 50%}
+#s2 .big{margin-top:60px;font-size:32px;color:var(--on-2)}
+#s2 .big .num{font-size:120px;color:#fff;margin-right:14px}
+#s2 .phones{display:flex;align-items:flex-start;justify-content:center;gap:30px}
+#s2 figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:26px}
 #s2 .phone{--w:340px;transform:rotate(var(--r))}
 #s2 .phone>img{transform:scale(1.05);transform-origin:50% 0}
-#s2 .phones .conn{color:#fff;opacity:.85;min-width:40px;height:3px}
+#s2 .phone::after{display:none}
+#s2 figcaption{font-size:28px;color:var(--on-2);text-align:center;line-height:1.3}
+#s2 figcaption b{display:block;font-size:34px;color:#fff;letter-spacing:-.02em}
 </style>
