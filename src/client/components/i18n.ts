@@ -77,7 +77,7 @@ const ZH: PatientStrings = {
   thanks: '谢谢 Auntie 🙏',
   laterOk: '好的 Auntie，30 分钟后再问您。',
   callClinic: '这个请 call clinic 问一下。',
-  emergency: '马上去 hospital · 108',
+  emergency: '马上去 hospital · 995',
   onTime: (n) => `${n} 天 on time`,
   today: 'Today',
   cancel: '‹ cancel',

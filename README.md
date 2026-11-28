@@ -7,7 +7,7 @@
 
 # Sollu (சொல்லு)
 
-**Live:** _URL coming_
+**Live:** https://18-138-63-240.sslip.io (desktop Chrome; allow the mic, or use ▶ Play the clip)
 
 In multilingual clinics (a Singapore polyclinic, a clinic in Chennai) the doctor speaks the plan in code-mixed speech: Mandarin, Tamil or Hindi with English drug names. Sollu lets the doctor just talk: **ElevenLabs Scribe v2 Realtime** shows a live draft transcript while they speak (drug, timing and food tags light up live), then batch **Scribe v2** snaps it to the accurate final with word timestamps (an on-screen badge shows *"final in ~1.5 s"*). OpenAI turns it into tap-to-fix prescription cards. The patient gets the plan as voice notes cut from the doctor's own voice (no text-to-speech), asks questions by voice, and gets a 9 PM voice check-in; a symptom like dizziness flags on the doctor's Follow-ups tab.
 

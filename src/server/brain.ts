@@ -496,7 +496,7 @@ Intents:
 - "problem": ANY symptom, dizziness (தலை சுத்துது, चक्कर आ रहा है, 头晕), vomiting (வாந்தி, उल्टी, 呕吐), chest pain (நெஞ்சு வலி, सीने में दर्द, 胸口痛), breathing trouble (மூச்சு, सांस फूलना, 呼吸困难), fainting (மயக்கம், बेहोश, 晕倒) — even if they ALSO took the tablet!
   When they took the tablet AND have a symptom, set intent="problem", tookDose=true, hasProblem=true, escalate=true.
 - "unclear": cannot tell.
-"reply" is what the assistant says BACK to the patient (never a restatement of their words): one short, warm sentence in the patient's own script (Tamil, Hindi, or simplified Chinese 简体字 only, never traditional), e.g. "谢谢 Auntie，已经告诉 Dr. Priya 了。". For emergencies (chest pain, breathing trouble, fainting/unconsciousness), set severity="emergency" and tell them to call 108. Never give medical advice.`;
+"reply" is what the assistant says BACK to the patient (never a restatement of their words): one short, warm sentence in the patient's own script (Tamil, Hindi, or simplified Chinese 简体字 only, never traditional), e.g. "谢谢 Auntie，已经告诉 Dr. Priya 了。". For emergencies (chest pain, breathing trouble, fainting/unconsciousness), set severity="emergency" and tell them to call 108 (995 if the patient speaks Chinese — they are in Singapore). Never give medical advice.`;
 
 const VALID_INTENTS = new Set(['taken', 'not_yet', 'skipped', 'problem', 'unclear']);
 
@@ -558,7 +558,7 @@ export async function classifyWithOpenAI(
 const ANSWER_SYSTEM = `You answer a patient's question strictly from the CONFIRMED prescription cards provided (Tamil, Hindi, Mandarin Chinese, or English).
 Rules:
 - NEVER invent medical advice, never extrapolate beyond the confirmed fields.
-- If the question mentions chest pain (நெஞ்சு வலி / सीने में दर्द / 胸口痛), breathing trouble (மூச்சு / सांस फूलना / 呼吸困难), or fainting/unconsciousness (மயக்கம் / बेहोश / 晕倒): kind="emergency", mention 108.
+- If the question mentions chest pain (நெஞ்சு வலி / सीने में दर्द / 胸口痛), breathing trouble (மூச்சு / सांस फूलना / 呼吸困难), or fainting/unconsciousness (மயக்கம் / बेहोश / 晕倒): kind="emergency", mention 108 (995 if the question is in Chinese — Singapore).
 - If the question asks about side effects, stopping/changing doses, unlisted medicines, or missing fields: kind="refer", tell them to call the clinic.
 - If answered by a confirmed card, set kind="answer", cardId to that card's exact id, field to the matching field, and reply in short warm Tamil, Hindi, or simplified Chinese matching the question's language.`;
 
@@ -618,8 +618,8 @@ export async function answerWithOpenAI(
   if (raw.kind === 'emergency') {
     return {
       kind: 'emergency',
-      reply: str(raw.reply, ruleAnswer.reply || '108'),
-      emergencyNumber: '108',
+      reply: str(raw.reply, ruleAnswer.reply || (lang === 'zh' ? '995' : '108')),
+      emergencyNumber: lang === 'zh' ? '995' : '108',
       callClinic: true,
       provider: 'openai',
     };

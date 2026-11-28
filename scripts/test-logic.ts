@@ -621,14 +621,15 @@ async function run() {
       'मरीज बेहोश हो गया',
     ]) {
       const ans = answerQuestion(q, confirmed);
+      const sos = /[\u4e00-\u9fff]/.test(q) ? '995' : '108'; // Mandarin patient is in Singapore
       assert.equal(ans.kind, 'emergency', `expected emergency for "${q}"`);
-      assert.ok(ans.reply.includes('108'), `expected 108 in reply for "${q}"`);
-      assert.equal(ans.emergencyNumber, '108');
+      assert.ok(ans.reply.includes(sos), `expected ${sos} in reply for "${q}"`);
+      assert.equal(ans.emergencyNumber, sos);
 
       const cls = classifyFollowUp(q);
       assert.equal(cls.intent, 'problem', `expected problem for "${q}"`);
       assert.equal(cls.emergency, true, `expected emergency flag for "${q}"`);
-      assert.ok(cls.reply.includes('108'), `expected 108 in followup reply for "${q}"`);
+      assert.ok(cls.reply.includes(sos), `expected ${sos} in followup reply for "${q}"`);
     }
   });
 

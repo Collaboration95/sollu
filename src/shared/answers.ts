@@ -38,7 +38,7 @@ export interface RichPatientAnswer extends PatientAnswer {
   /** Exact doctor words for the matched card. */
   sourceText?: string;
   /** Present when kind === 'emergency'. */
-  emergencyNumber?: '108';
+  emergencyNumber?: '108' | '995';
   /** True when the UI should show a Clinic call action. */
   callClinic?: boolean;
 }
@@ -307,11 +307,11 @@ export function answerQuestion(q: string, plan: Plan, langHint?: Lang): RichPati
       kind: 'emergency',
       reply:
         lang === 'zh'
-          ? '这是紧急情况！马上去 hospital · call 108。'
+          ? '这是紧急情况！马上去 hospital · call 995。'
           : lang === 'hi'
             ? 'यह इमरजेंसी है! तुरंत अस्पताल जाएं · 108 पर call करें।'
             : 'இது அவசர நிலை! உடனே hospital-க்கு போங்க · 108-க்கு call பண்ணுங்க.',
-      emergencyNumber: '108',
+      emergencyNumber: lang === 'zh' ? '995' : '108',
       callClinic: true,
     };
   }

@@ -153,13 +153,14 @@ function Reminder({ m }: { m: ChatMessage }) {
 }
 
 function CallChips() {
+  const sos = useStore((st) => patientFor(st.lang).lang) === 'zh' ? '995' : '108';
   return (
     <div className="mt-2 flex gap-1.5">
       <a className="chip dark" href="#clinic" onClick={(e) => e.preventDefault()}>
         📞 Clinic
       </a>
-      <a className="chip" href="#108" onClick={(e) => e.preventDefault()} style={{ borderColor: 'var(--terracotta)', color: 'var(--terracotta)' }}>
-        🚑 108
+      <a className="chip" href={`#${sos}`} onClick={(e) => e.preventDefault()} style={{ borderColor: 'var(--terracotta)', color: 'var(--terracotta)' }}>
+        🚑 {sos}
       </a>
     </div>
   );

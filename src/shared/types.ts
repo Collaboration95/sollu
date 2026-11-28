@@ -83,7 +83,7 @@ export interface PatientAnswer {
   cardSourceSpan?: WordSpan;
   sourceText?: string;
   callClinic?: boolean;
-  emergencyNumber?: '108';
+  emergencyNumber?: '108' | '995';
 }
 
 export type DoseStatus = 'upcoming' | 'asked' | 'taken' | 'not_yet' | 'skipped' | 'problem';

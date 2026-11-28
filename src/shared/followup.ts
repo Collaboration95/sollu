@@ -229,7 +229,7 @@ export function classifyFollowUp(words: string, _dose?: Partial<DoseEvent>, lang
       intent: 'problem',
       reply:
         lang === 'zh'
-          ? '马上去 hospital · call 108。已经告诉 Dr. Priya 了。'
+          ? '马上去 hospital · call 995。已经告诉 Dr. Priya 了。'
           : lang === 'hi'
             ? 'तुरंत अस्पताल जाएं · 108 पर call करें। Dr. Priya को सूचित कर दिया है।'
             : 'உடனே hospital-க்கு போங்க · 108-க்கு call பண்ணுங்க. Dr. Priya-க்கு சொல்லிட்டோம்.',
