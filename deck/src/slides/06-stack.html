@@ -1,0 +1,20 @@
+<section class="slide" id="s6">
+  <h2 data-enter>Built on ElevenLabs and OpenAI. <span class="sw lt">About ₹1.5 a visit.</span></h2>
+  <div class="tbl card" data-enter style="--t:.15">
+    <div class="th">Part</div><div class="th">Runs on · cost (our estimate)</div><div class="th">Why it holds up</div>
+    <b>Speech-to-text</b><span>ElevenLabs Scribe v2<em>≈₹1 a visit</em></span><span>Behind one API route; swap providers by config</span>
+    <b>The plan</b><span>OpenAI gpt-5-mini<em>under ₹0.5</em></span><span>Errors never reach the patient: the doctor confirms every card</span>
+    <b>Patient’s voice</b><span>The doctor’s own clips<em>₹0</em></span><span>No text-to-speech to pay for</span>
+  </div>
+  <aside class="notes"><b>Say</b>Sollu is built on two best-in-class services, for about one and a half rupees a visit. Speech-to-text is ElevenLabs Scribe v2, which handles Tamil, Hindi and Kannada mixed with English and gives word timestamps. At 22 to 40 cents an audio hour, a two-minute visit is about one rupee: that is our estimate. It sits behind one API route of ours, so another provider such as OpenAI or Sarvam can take over with a config change. OpenAI gpt-5-mini with structured outputs turns the transcript into a plan, and our rule checks validate it. Errors never reach the patient: the doctor confirms every card before Send. The patient only ever hears the doctor’s own clips, so there is no text-to-speech bill.<b>Math</b>Speech: 2 min = 1/30 h × $0.40 = $0.013 ≈ ₹1.1 at the top of Scribe v2’s range. Plan: about three gpt-5-mini calls a visit, each about 1,500 tokens in and 400 out, at $0.25 and $2 per million tokens, is about $0.0035, roughly ₹0.3. We say under ₹0.5.</aside>
+</section>
+
+<style>
+#s6{--field:var(--f6);color:var(--on)}
+#s6 h2{font-size:84px;max-width:1720px}
+#s6 .tbl{display:grid;grid-template-columns:320px 480px 1fr;column-gap:48px;margin-top:64px;padding:18px 48px 14px}
+#s6 .tbl>*{padding:36px 0;border-top:1.5px dashed var(--line);font-size:38px;line-height:1.38;color:#3A2E26}
+#s6 .tbl>.th{border-top:none;font-size:28px;font-weight:600;color:var(--ink-2);padding:16px 0}
+#s6 .tbl>b{font-weight:700;color:var(--ink)}
+#s6 .tbl em{display:block;font-style:normal;font-weight:700;color:var(--leaf);margin-top:4px}
+</style>

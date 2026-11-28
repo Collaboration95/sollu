@@ -1,0 +1,37 @@
+{
+  "text": "Night tablet。饭前还是饭后吃？",
+  "words": [
+    {
+      "text": "Night",
+      "start": 0.1,
+      "end": 0.38
+    },
+    {
+      "text": "tablet。",
+      "start": 0.46,
+      "end": 1.02
+    },
+    {
+      "text": "饭前",
+      "start": 1.8,
+      "end": 2.5
+    },
+    {
+      "text": "还是",
+      "start": 2.5,
+      "end": 2.84
+    },
+    {
+      "text": "饭后",
+      "start": 2.84,
+      "end": 3.4
+    },
+    {
+      "text": "吃？",
+      "start": 3.4,
+      "end": 3.4
+    }
+  ],
+  "language": "zho",
+  "provider": "elevenlabs-cached"
+}

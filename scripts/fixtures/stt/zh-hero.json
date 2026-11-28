@@ -1,0 +1,164 @@
+{
+  "id": "zh-hero",
+  "lang": "zh",
+  "voiceId": "V3z1DARAbkkTVEx5lmEl",
+  "script": "好，Mdm Tan，这个 BP tablet Amlodipine five 早上吃一粒。Metformin five hundred 晚上饭后吃一粒，吃一个月。Sugar test next week 去做一下。",
+  "expected": {
+    "medicines": [
+      {
+        "name": "Amlodipine",
+        "strength": "5",
+        "times": [
+          "morning"
+        ]
+      },
+      {
+        "name": "Metformin",
+        "strength": "500",
+        "times": [
+          "night"
+        ],
+        "food": "after"
+      }
+    ],
+    "days": 30
+  },
+  "text": "好，Madam Tan，这个BP tablet amlodipine five 早上吃一粒，metformin five hundred 晚上饭后吃一粒，吃一个月。Sugar test next week 去做一下。",
+  "words": [
+    {
+      "text": "好，",
+      "start": 0.12,
+      "end": 0.22
+    },
+    {
+      "text": "Madam",
+      "start": 0.24,
+      "end": 0.6
+    },
+    {
+      "text": "Tan，",
+      "start": 0.68,
+      "end": 1.16
+    },
+    {
+      "text": "这个",
+      "start": 1.16,
+      "end": 1.52
+    },
+    {
+      "text": "BP",
+      "start": 1.52,
+      "end": 1.8
+    },
+    {
+      "text": "tablet",
+      "start": 1.86,
+      "end": 2.3
+    },
+    {
+      "text": "amlodipine",
+      "start": 2.46,
+      "end": 3.06
+    },
+    {
+      "text": "five",
+      "start": 3.2,
+      "end": 3.5
+    },
+    {
+      "text": "早上",
+      "start": 3.66,
+      "end": 4.019
+    },
+    {
+      "text": "吃",
+      "start": 4.04,
+      "end": 4.22
+    },
+    {
+      "text": "一粒，",
+      "start": 4.22,
+      "end": 4.52
+    },
+    {
+      "text": "metformin",
+      "start": 4.52,
+      "end": 5.32
+    },
+    {
+      "text": "five",
+      "start": 5.42,
+      "end": 5.58
+    },
+    {
+      "text": "hundred",
+      "start": 5.64,
+      "end": 6.06
+    },
+    {
+      "text": "晚上",
+      "start": 6.18,
+      "end": 6.68
+    },
+    {
+      "text": "饭后",
+      "start": 6.68,
+      "end": 7.06
+    },
+    {
+      "text": "吃",
+      "start": 7.06,
+      "end": 7.26
+    },
+    {
+      "text": "一粒，",
+      "start": 7.26,
+      "end": 7.54
+    },
+    {
+      "text": "吃",
+      "start": 7.74,
+      "end": 7.9
+    },
+    {
+      "text": "一个月。",
+      "start": 7.9,
+      "end": 8.38
+    },
+    {
+      "text": "Sugar",
+      "start": 8.38,
+      "end": 8.98
+    },
+    {
+      "text": "test",
+      "start": 9.08,
+      "end": 9.36
+    },
+    {
+      "text": "next",
+      "start": 9.44,
+      "end": 9.68
+    },
+    {
+      "text": "week",
+      "start": 9.76,
+      "end": 10
+    },
+    {
+      "text": "去",
+      "start": 10.16,
+      "end": 10.32
+    },
+    {
+      "text": "做",
+      "start": 10.32,
+      "end": 10.52
+    },
+    {
+      "text": "一下。",
+      "start": 10.52,
+      "end": 10.82
+    }
+  ]
+}

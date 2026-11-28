@@ -1,0 +1,132 @@
+{
+  "text": "சரி அம்மா, இந்த BP tablet Amlodipine five காலையில ஒன்னு, Metformin five hundred night-ல சாப்பிட்டுட்டு அப்புறம் ஒன்னு எடுத்துக்கணும். ஒரு மாசத்துக்கு. அதுக்கப்புறம் sugar test next week எடுத்துக்கணும்.",
+  "words": [
+    {
+      "text": "சரி",
+      "start": 0.14,
+      "end": 0.32
+    },
+    {
+      "text": "அம்மா,",
+      "start": 0.38,
+      "end": 0.58
+    },
+    {
+      "text": "இந்த",
+      "start": 1.02,
+      "end": 1.22
+    },
+    {
+      "text": "BP",
+      "start": 1.32,
+      "end": 1.64
+    },
+    {
+      "text": "tablet",
+      "start": 1.72,
+      "end": 2.14
+    },
+    {
+      "text": "Amlodipine",
+      "start": 2.42,
+      "end": 3.12
+    },
+    {
+      "text": "five",
+      "start": 3.24,
+      "end": 3.48
+    },
+    {
+      "text": "காலையில",
+      "start": 3.72,
+      "end": 4.16
+    },
+    {
+      "text": "ஒன்னு,",
+      "start": 4.22,
+      "end": 4.52
+    },
+    {
+      "text": "Metformin",
+      "start": 5.06,
+      "end": 5.66
+    },
+    {
+      "text": "five",
+      "start": 5.76,
+      "end": 5.9
+    },
+    {
+      "text": "hundred",
+      "start": 5.96,
+      "end": 6.36
+    },
+    {
+      "text": "night-ல",
+      "start": 6.6,
+      "end": 6.98
+    },
+    {
+      "text": "சாப்பிட்டுட்டு",
+      "start": 7.06,
+      "end": 7.6
+    },
+    {
+      "text": "அப்புறம்",
+      "start": 7.9,
+      "end": 8.14
+    },
+    {
+      "text": "ஒன்னு",
+      "start": 8.22,
+      "end": 8.38
+    },
+    {
+      "text": "எடுத்துக்கணும்.",
+      "start": 8.44,
+      "end": 8.9
+    },
+    {
+      "text": "ஒரு",
+      "start": 9.32,
+      "end": 9.46
+    },
+    {
+      "text": "மாசத்துக்கு.",
+      "start": 9.54,
+      "end": 10.14
+    },
+    {
+      "text": "அதுக்கப்புறம்",
+      "start": 10.72,
+      "end": 11.26
+    },
+    {
+      "text": "sugar",
+      "start": 11.42,
+      "end": 11.7
+    },
+    {
+      "text": "test",
+      "start": 11.78,
+      "end": 12.02
+    },
+    {
+      "text": "next",
+      "start": 12.22,
+      "end": 12.52
+    },
+    {
+      "text": "week",
+      "start": 12.58,
+      "end": 12.8
+    },
+    {
+      "text": "எடுத்துக்கணும்.",
+      "start": 12.86,
+      "end": 13.32
+    }
+  ],
+  "language": "tam",
+  "provider": "elevenlabs-cached"
+}
