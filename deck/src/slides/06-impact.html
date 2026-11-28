@@ -1,0 +1,40 @@
+<section class="slide" id="s6">
+  <h2 data-enter>BP and sugar plans change for years. <span class="sw lt">Every visit should land.</span></h2>
+  <div class="grid">
+    <div class="nums">
+      <div class="card big" data-enter style="--t:.1"><b>100 M+</b><span>Indians with diabetes</span></div>
+      <div class="card big" data-enter style="--t:.22"><b>&lt; 5¢</b><span>a visit, our estimate</span></div>
+      <p class="src" data-enter style="--t:.3">ICMR-INDIAB, Lancet Diabetes &amp; Endocrinology, 2023</p>
+    </div>
+    <div class="users">
+      <div class="ghost user" data-enter style="--t:.3">
+        <div class="hd"><div data-mascot="happy" data-size="80"></div><h3>Elderly patients</h3></div>
+        <ul><li>Hear the plan, not read it</li></ul>
+      </div>
+      <div class="ghost user" data-enter style="--t:.42">
+        <div class="hd"><div data-mascot="listening" data-size="80"></div><h3>Clinic doctors</h3></div>
+        <ul><li>Only real problems reach them</li></ul>
+      </div>
+      <p class="pilot" data-enter style="--t:.55"><b>Next:</b> clinics in Singapore and Tamil Nadu.</p>
+    </div>
+  </div>
+  <aside class="notes"><b>Say</b>Why it matters: chronic plans for blood pressure and sugar change between visits for years. In India alone about 101 million people have diabetes and 315 million have high blood pressure (ICMR-INDIAB, 2023), and ageing, multilingual Singapore has the same problem with Mandarin- and dialect-speaking seniors. Elderly patients hear the plan instead of reading it, and can ask at home in their own language. Doctors don’t type, and only real problems, like Mdm Tan’s dizziness, come back to them. It costs under five US cents a visit for speech and the plan, by our estimate. Next we want to try it with multilingual clinics in Singapore and Tamil Nadu.<b>Math</b>Scribe v2 batch at $0.40/audio hour: 2 min ≈ $0.013. Realtime pass, budgeted at up to $0.60/h: ≈ $0.02. gpt-5-mini, about 3 calls × (1,500 in + 400 out) at $0.25/$2 per M tokens ≈ $0.0035. Total ≈ $0.037, so under 5¢. Estimate, not a measured bill.</aside>
+</section>
+
+<style>
+#s6{--field:var(--f6);color:var(--on)}
+#s6 h2{font-size:82px}
+#s6 .grid{display:grid;grid-template-columns:640px 1fr;gap:60px;margin-top:60px}
+#s6 .nums{display:flex;flex-direction:column;gap:28px}
+#s6 .big{padding:30px 42px;display:flex;flex-direction:column;gap:10px}
+#s6 .big b{font-family:var(--serif);font-weight:500;font-size:120px;line-height:.95;letter-spacing:-.02em;color:var(--leaf)}
+#s6 .big span{font-size:34px;line-height:1.3}
+#s6 .src{color:var(--on-2);font-size:24px}
+#s6 .users{display:flex;flex-direction:column;gap:28px}
+#s6 .user{padding:28px 36px}
+#s6 .hd{display:flex;align-items:center;gap:22px}
+#s6 h3{font-size:54px}
+#s6 ul{margin:16px 0 0;padding-left:34px;display:flex;flex-direction:column;gap:8px}
+#s6 li{font-size:36px;line-height:1.4;color:var(--on-2)}
+#s6 .pilot{align-self:flex-start;font-size:34px;line-height:1.3;color:var(--ink);background:var(--cream);border-radius:999px;padding:18px 34px;border:1.5px solid var(--ink)}
+</style>

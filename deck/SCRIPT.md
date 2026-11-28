@@ -1,87 +1,66 @@
-# Sollu · Round 2 pitch script
+# Sollu · AI Voice Hackathon (Singapore) · ElevenLabs track
 
-About 3 minutes spoken, plus the live demo. Keys: → / Space next, ← back, 0–7 jump, `n` notes, `f` fullscreen.
-Files: `index.html` (self-contained deck), `sollu-deck.pdf`, `sheet.png`. Source in `src/`; rebuild with the
-pitch-deck skill: `node ~/.claude/skills/pitch-deck/scripts/export.mjs deck`, then copy `deck/out/deck.pdf` over
-`sollu-deck.pdf` and `deck/out/sheet.png` over `sheet.png`.
+About 90 seconds spoken, live demo inside slides 2 and 4. Keys: → / Space next, ← back, 0–7 jump, `n` notes,
+`f` fullscreen. Files: `index.html` (self-contained deck), `sollu-deck.pdf`, `sheet.png`. Source in `src/`; rebuild
+with the pitch-deck skill: `node ~/.claude/skills/pitch-deck/scripts/export.mjs deck`, then copy `deck/out/deck.pdf`
+over `sollu-deck.pdf` and `deck/out/sheet.png` over `sheet.png`.
 
-Phone screenshots in `src/assets/shots/` are captured from the running app (Tamil script, silent headless Chromium).
+Phone screenshots in `src/assets/shots/` are captured from the running app (Mandarin flow, real ElevenLabs and
+OpenAI calls, silent headless Chromium).
 
-The PDF is flat on purpose: in print, `src/base.css` strips blurred shadows, backdrop blur and blend modes (PDF
-viewers paint Chromium's shadow soft masks as dark slabs), and `src/theme.css` swaps in a solid border plus a
-zero-blur offset. Check with `pdfimages -list deck/sollu-deck.pdf`: only the phone screenshots and the banner appear.
+## 0 · The doctor talks. The patient hears the plan. (0:00–0:08)
+Hi, we're Sollu, "say it" in Tamil. The doctor just talks; the patient goes home with the plan in the doctor's own
+voice. Built on ElevenLabs Scribe.
 
-## 0 · No more missed doses (by 0:15)
-Hi, we're team Sollu. Sollu means "say it" in Tamil. No more missed doses: the doctor says the plan once, the way
-they already talk, and the patient gets it on their phone in the doctor's own voice, with a check-in at tablet
-time. It works in Tamil, Hindi and Kannada, each mixed with English.
+## 1 · Said in two languages. At home, Mdm Tan forgets. (0:08–0:20)
+In a Singapore polyclinic or a Chennai clinic, the plan is spoken in Mandarin or Tamil mixed with English drug
+names, in a two-minute visit. Mdm Tan, 70, leaves with an English slip. At 9 PM she guesses: before food or after?
 
-## 1 · The plan is said in two minutes (by 0:45)
-A CAG audit measured 2.38 minutes per patient in a district hospital OPD. In that time the doctor gives the plan
-aloud, mixing Tamil and English. Lakshmi, 68, leaves with one sentence in her head and a slip she can't read. At
-home she guesses. Only about a quarter of public-hospital patients understood their discharge instructions, and
-only about half of the patients in the public hypertension programme came back on their follow-up date.
+## 2 · The doctor just talks. The plan writes itself live. (0:20–0:40)
+Watch. The doctor talks to Mdm Tan in Mandarin and English. Scribe v2 Realtime puts a live draft on screen, and drug,
+timing and food tags light up as she speaks. She stops: batch Scribe v2 snaps it to the exact words, final in about
+1.5 seconds, there on the badge. OpenAI turns it into cards she fixes by tapping. Send.
+(Demo: pick 中文, "▶ Play the clip" or read the card; point at the draft and the badge; Send.)
 
-## 2 · The doctor talks once (by 1:10)
-The doctor presses record once and talks normally. Sollu writes it down as spoken, Tamil in Tamil script and
-English in English, with no translation. It fills a plan the doctor fixes by tapping, with no keyboard: dose
-steppers and morning, afternoon and night pills. A near-miss drug name becomes an amber "did you mean" card; an
-out-of-range dose turns red. Send, and the patient gets a chat: the doctor's voice note and a prescription slip.
-(Live demo: pick தமிழ் in the switcher, read the doctor card into the mic; "▶ Play the clip" is the fallback.
-Review → Send.)
+## 3 · Two ElevenLabs passes: live draft, then the exact words. (0:40–0:52)
+Realtime for feel, batch for accuracy. The word timestamps are the trick: every card points at the words the doctor
+said, so the patient's voice notes are cut from the doctor's own recording. No text-to-speech.
 
-## 3 · She asks by voice (by 1:35)
-At home Lakshmi holds the mic and asks: is the night tablet before food or after? The answer is a four-second
-clip of Dr. Priya, cut from the visit recording by word timestamps, and Sollu answers only from what the doctor
-confirmed. Voice fits because there is no time to type in a two-minute visit, many patients can't read the slip,
-and her own doctor's voice carries the trust.
-(Live demo: read the patient question card into the mic, or "▶ Play the clip".)
+## 4 · She asks by voice. At 9 PM, Sollu asks her. (0:52–1:10)
+At home she asks by voice, "night tablet, before or after food?", and hears her own doctor answer. At 9 PM Sollu
+checks in; she says "I took it, but I feel a bit dizzy". Taken is logged, and only the dizziness flag reaches the
+doctor's Follow-ups tab, in her voice.
+(Demo: patient question clip, » 9 PM, reply clip, doctor's Follow-ups.)
 
-## 4 · At tablet time, Sollu checks in (by 1:55)
-At 9 PM a follow-up agent asks: night tablet time, did you take it? She answers by voice: "tablet சாப்பிட்டேன்…
-ஆனா கொஞ்சம் தலை சுத்துது", I took it, but I feel a little dizzy. Sollu logs it as taken, flags the dizziness,
-and Dr. Priya sees only that flag, in Lakshmi's own voice, with Call back.
-(Live demo: tap » 9 PM under the patient phone, read the reply card, open the doctor's Follow-ups tab.)
+## 5 · One flow, three code-mixed languages. (1:10–1:18)
+Mandarin, Tamil and Hindi, each with English, one switcher. Every word stays in its own script.
 
-## 5 · Who it's for, and the pilot (by 2:20)
-About 10 crore Indians have diabetes and more than 30 crore have high blood pressure (ICMR-INDIAB, 2023); many have
-both. Their tablets change between visits for years. Elderly and less-literate patients rely on family to read the
-slip. The buyer is the small-clinic doctor, who has two minutes a patient and repeats the plan on the phone later.
-We pilot with clinics in Tamil Nadu, then Karnataka; Hindi and Kannada already work in the app.
+## 6 · BP and sugar plans change for years. Every visit should land. (1:18–1:28)
+Over 100 million Indians have diabetes, and Singapore is ageing fast. Under five cents a visit. Next: clinics in
+Singapore and Tamil Nadu.
 
-## 6 · Built on ElevenLabs and OpenAI (by 2:45)
-Sollu is built on two best-in-class services, for about one and a half rupees a visit. Speech-to-text is
-ElevenLabs Scribe v2: code-mixed Tamil, Hindi and Kannada with word timestamps, at $0.22–0.40 an audio hour, so
-about one rupee per two-minute visit. That is our estimate. It sits behind one API route of ours, so another
-provider such as OpenAI or Sarvam can take over with a config change. OpenAI gpt-5-mini with structured outputs
-turns the transcript into a plan, and our rule checks validate it: well under half a rupee a visit. Errors never
-reach the patient: the doctor confirms every card before Send. The patient only hears the doctor's own clips, so
-there is no text-to-speech bill.
-
-## 7 · Close
-Medicine time, in the doctor's voice. Thank you.
+## 7 · Medicine time, in the doctor's voice. (1:28–1:30)
+Thank you.
 
 ## If you're running long
-Skip the "why voice" sentence on slide 3 and the gpt-5-mini sentence on slide 6. Never skip slide 6's cost and
-"one API route" lines or slide 5's pilot line: they answer the dependencies and launch rubric items.
+Skip slide 5 (say "three languages" on slide 2) and the cost line on slide 6. Never skip the badge on slide 2: it is
+the "voice experience" and "responsiveness" proof.
 
 ## Likely questions
-- **Privacy?** Visit audio goes only to the STT provider on a paid API key. For the pilot, the clinic takes the
-  patient's verbal consent before recording.
-- **Wispr Flow?** Its API is approval-only today. It would sit behind the same /api/stt route as one more provider.
-- **Launch detail?** A three-month pilot in Tamil Nadu GP and diabetes clinics, then Bengaluru in Kannada, then the
-  Hindi-speaking states. We reach doctors through referrals, IMA chapters and diabetes chains; clinics pay, then
-  pharmacy refill partners. Pass mark: 80% of patients know their plan on day 3. Every card needs a tap, and we
-  audit a sample.
+- **Why two Scribe passes?** Realtime gives the doctor instant feedback; the batch pass gives the accurate final with
+  word timestamps that clip cutting needs. The badge shows the final latency live.
+- **Where is TTS?** Nowhere in the product: the patient only hears the doctor's own recording. The demo clips that
+  stand in for a live speaker were made with ElevenLabs `eleven_v3` voices.
+- **Can the model invent a dose?** The doctor confirms every card before Send; patient answers come only from
+  confirmed fields; red-flag symptoms are caught by a deterministic check before OpenAI.
+- **Privacy?** Visit audio goes only to the STT provider on a paid API key; a clinic takes verbal consent first.
 
 ## Numbers and where they come from
-- 2.38 min per patient: CAG audit, district hospital OPD.
+- 2.38 min per patient: CAG audit, district hospital OPD (India).
 - ~1 in 4 understood discharge instructions: public-hospital study (Round 1 research).
-- ~1 in 2 returned on follow-up date: India's public hypertension programme (Round 1 research).
-- 10 crore diabetes, 30+ crore high BP: ICMR-INDIAB, Lancet Diabetes & Endocrinology, 2023 (101 million and
-  315 million).
-- ≈₹1 a visit (our estimate): 2 min = 1/30 h × $0.40 = $0.013 ≈ ₹1.1 at the top of Scribe v2's range.
-- Under ₹0.5 a visit for the plan (our estimate): about 3 gpt-5-mini calls a visit (parse, plus patient-side
-  classify/answer), each about 1,500 tokens in and 400 out, at $0.25 / $2 per million tokens ≈ $0.0035 ≈ ₹0.3.
-- Scribe Starter ≈ $5/month: provider price page at time of research.
-- The pilot pass mark is a goal, not a result.
+- 100 M+ Indians with diabetes: ICMR-INDIAB, Lancet Diabetes & Endocrinology, 2023 (101 million; 315 million with
+  high BP).
+- "final in ~1.5 s": the on-screen badge in the Mandarin demo run used for the screenshots (1.5 s).
+- Under 5¢ a visit (our estimate): Scribe v2 batch at $0.40/audio hour, 2 min ≈ $0.013; realtime pass budgeted at
+  up to $0.60/h ≈ $0.02; gpt-5-mini about 3 calls × (1,500 in + 400 out) at $0.25 / $2 per M tokens ≈ $0.0035.
+  Total ≈ $0.037. An estimate, not a measured bill.

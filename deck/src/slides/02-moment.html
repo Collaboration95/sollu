@@ -1,0 +1,29 @@
+<section class="slide" id="s2">
+  <h2 data-enter>The doctor just talks. <span class="sw lt">The plan writes itself live.</span></h2>
+  <div class="flow">
+    <div class="step">
+      <div class="phone app wiggle" style="--r:-3deg;--t:.1"><img src="../assets/shots/listening.png" alt="Doctor's phone: Scribe v2 Realtime live draft in Mandarin and English with a DRUG tag lit"></div>
+      <div class="txt" data-enter style="--t:.3"><b>1 · Live draft</b><span>Scribe v2 Realtime. Tags light up as she speaks.</span></div>
+    </div>
+    <div class="step">
+      <div class="phone app wiggle" style="--r:2deg;--t:.25"><img src="../assets/shots/final.png" alt="Doctor's phone: the accurate final transcript with drug, timing and food tags and the badge ElevenLabs Scribe v2 final in 1.5 s"></div>
+      <div class="txt" data-enter style="--t:.45"><b>2 · Final in ~1.5 s</b><span>Scribe v2 snaps it to the accurate text.</span></div>
+    </div>
+    <div class="step">
+      <div class="phone app wiggle" style="--r:-2deg;--t:.4"><img src="../assets/shots/review.png" alt="Doctor's phone: Amlodipine and Metformin cards with dose steppers and timing pills, and a sugar test in one week"></div>
+      <div class="txt" data-enter style="--t:.6"><b>3 · Tap to fix, send</b><span>Prescription cards. No keyboard.</span></div>
+    </div>
+  </div>
+  <aside class="notes"><b>Say</b>Here is the moment. The doctor presses Start and just talks to Mdm Tan, in Mandarin with English drug names. ElevenLabs Scribe v2 Realtime puts a live draft on screen while she speaks, and the drug, timing and food tags light up as they are said. When she stops, batch Scribe v2 snaps it to the accurate final with word timestamps: you can see the badge, final in about one and a half seconds. OpenAI turns it into prescription cards she fixes by tapping. Send.<b>Do</b>Pick 中文 in the switcher, read the doctor card into the mic (or “▶ Play the clip”), point at the live draft and the latency badge, then Send.</aside>
+</section>
+
+<style>
+#s2{--field:var(--f2);color:var(--on);padding-top:68px;padding-bottom:56px}
+#s2 h2{font-size:84px;white-space:nowrap}
+#s2 .flow{display:grid;grid-template-columns:repeat(3,1fr);gap:56px;margin-top:40px}
+#s2 .step{display:flex;flex-direction:column;align-items:center;gap:28px}
+#s2 .phone.app{--w:306px}
+#s2 .txt{display:flex;flex-direction:column;gap:8px;align-self:stretch;text-align:center}
+#s2 .txt b{font-size:38px;font-weight:700;line-height:1.15}
+#s2 .txt span{font-size:32px;line-height:1.4;color:var(--on-2)}
+</style>

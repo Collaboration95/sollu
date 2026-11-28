@@ -7,9 +7,17 @@
 
 # Sollu (சொல்லு)
 
-A doctor in a Tamil Nadu clinic speaks the treatment plan normally, mixing Tamil and English; Sollu turns that speech into a tap-to-fix prescription, delivers it as a chat in the doctor's own voice (no text-to-speech), and checks in by voice at tablet time.
+**Live:** _URL coming_
 
-Built for **India Runs on Voice** (Scaler × Wispr Flow, healthcare theme). *சொல்லு* means "say it" in Tamil.
+In multilingual clinics (a Singapore polyclinic, a clinic in Chennai) the doctor speaks the plan in code-mixed speech: Mandarin, Tamil or Hindi with English drug names. Sollu lets the doctor just talk: **ElevenLabs Scribe v2 Realtime** shows a live draft transcript while they speak (drug, timing and food tags light up live), then batch **Scribe v2** snaps it to the accurate final with word timestamps (an on-screen badge shows *"final in ~1.5 s"*). OpenAI turns it into tap-to-fix prescription cards. The patient gets the plan as voice notes cut from the doctor's own voice (no text-to-speech), asks questions by voice, and gets a 9 PM voice check-in; a symptom like dizziness flags on the doctor's Follow-ups tab.
+
+Built for the **ElevenLabs track of the AI Voice Hackathon, Singapore**. Languages: Tamil + English, Hindi + English, Mandarin + English. *சொல்லு* means "say it" in Tamil.
+
+## Slides
+
+8-slide pitch deck: [`deck/sollu-deck.pdf`](deck/sollu-deck.pdf) (HTML: [`deck/index.html`](deck/index.html), 90-second script: [`deck/SCRIPT.md`](deck/SCRIPT.md)).
+
+![Slide: the doctor just talks; Scribe v2 Realtime live draft, final in ~1.5 s, tap-to-fix cards](assets/readme/deck-moment.png)
 
 ---
 
@@ -33,7 +41,7 @@ The page shows two phones side by side (**Patient** on the left, **Doctor** on t
 
 Read the line on the card into your own mic. If you have no mic, or don't speak the language, click **▶ Play the clip** on the card. It plays a recorded clip *and* routes that audio into the app as a virtual microphone (`<audio>` → `MediaElementAudioSourceNode` → `MediaStreamAudioDestinationNode` → the same recorder and `/api/stt` path as a real mic). The clip is transcribed live by ElevenLabs Scribe, exactly like your own voice.
 
-1. **Doctor speaks:** Press **● Start visit**, read the doctor line (or click **▶ Play the clip**), then press **✓**. In Tamil, Dr. Priya talks to Lakshmi (68, BP and sugar). The doctor's phone shows the live waveform while you speak; when you stop, Scribe returns the transcript in the scripts spoken (Tamil in Tamil script, English in English) and OpenAI turns it into the plan. If the brain can't read it, the phone says *"Couldn't read that · try again"* with a retry.
+1. **Doctor speaks:** Press **● Start visit**, read the doctor line (or click **▶ Play the clip**), then press **✓**. In Tamil, Dr. Priya talks to Lakshmi (68, BP and sugar); in 中文, to Mdm Tan (70). While you speak, the doctor's phone shows the live waveform and a **live draft transcript from ElevenLabs Scribe v2 Realtime**, with drug, timing and food tags lighting up as they are said. When you stop, batch Scribe v2 returns the accurate final in the scripts spoken (Tamil in Tamil script, Chinese in characters, English in English) with a latency badge (*"ElevenLabs Scribe v2 · final in 1.5 s"*), and OpenAI turns it into the plan. If the brain can't read it, the phone says *"Couldn't read that · try again"* with a retry.
 2. **Tap to fix and send:** Medicine cards appear (`Amlodipine 5 mg`, `Metformin 500 mg`, `Sugar test · 1 wk`). Adjust doses, timing pills (`☀ ◐ ☾`) or food rules by tapping (no keyboard ever opens), or hold **Fix** to speak a change. A near-miss drug name shows an amber "did you mean" card; an out-of-range dose shows red. Tap **Send →**.
 
 ![Doctor review screen showing tap-to-fix medicine cards beside the patient phone](assets/readme/demo-review.png)
@@ -53,7 +61,8 @@ The same flow runs in **हिन्दी + English** (Sharma ji) and **中文 
 
 ```mermaid
 flowchart LR
-  Mic["Real mic or ▶ Play the clip (Web Audio virtual mic)"] --> WAV["16 kHz mono WAV"]
+  Mic["Real mic or ▶ Play the clip (Web Audio virtual mic)"] --> RT["Live draft (ElevenLabs Scribe v2 Realtime, single-use token)"]
+  Mic --> WAV["16 kHz mono WAV"]
   WAV --> Guard["Credit guard & IP rate limit"]
   Guard --> STT["POST /api/stt (ElevenLabs Scribe v2)"]
   STT --> Brain["POST /api/parse · /classify · /answer (OpenAI gpt-5-mini)"]
@@ -70,6 +79,7 @@ Both keys are required. Without one, its endpoints answer `503 key not set` and 
 
 - **Config (`GET /api/config`):** `{ stt: 'elevenlabs' | null, llm: 'openai' | null, ready, missing: [...] }`. The client reads it at boot to show the "key not set" banner and to enable or disable recording.
 - **Client voice pipeline (`src/client/voice/`):** Captures either `getUserMedia` or the virtual-mic `MediaStream`, publishes live amplitude to the waveforms, resamples to 16 kHz mono WAV, and calls `/api/stt`. The words on screen are always Scribe's.
+- **Live draft (`POST /api/stt/realtime-token`, `src/client/voice/realtime.ts`):** The server mints an ElevenLabs single-use token; the browser streams PCM to `scribe_v2_realtime` over WebSocket and shows the partial transcript with live tags. The key never reaches the browser. The draft is for feel only; the plan is built from the batch final below.
 - **Speech-to-text (`/api/stt?lang=ta|hi|zh|en|auto`):** **ElevenLabs Scribe v2** only, with word timestamps. The language switcher sends `tam`, `hin` or `zho` (Scribe rejects `cmn`). Scribe returns Mandarin one character per word; `src/shared/cjk.ts` regroups the characters into words (`Intl.Segmenter`) with merged timestamps, so spans and clip cutting work as for Tamil. No key: `503 key not set`.
 - **Credit guard (`src/server/creditGuard.ts`):** Checks ElevenLabs `/v1/user/subscription` at most once per minute. Above `ELEVENLABS_CREDIT_CAP` (default `20000`), `/api/stt` returns `429 demo budget reached` and the app says *"Demo budget reached"*. Also applies an in-memory per-IP limit (`STT_RATE_LIMIT_PER_HOUR`, default `60`).
 - **Brain (`/api/parse`, `/api/classify`, `/api/answer`):** OpenAI Structured Outputs (`gpt-5-mini`), with the drug name constrained to the 10 most common primary-care medicines in India (Paracetamol, Amlodipine, Metformin, Telmisartan, Atorvastatin, Pantoprazole, Cetirizine, Azithromycin, Amoxicillin, Glimepiride; Indian brands and Tamil, Hindi and Chinese spellings in `src/shared/drugs.ts`). The shared rule code then validates the model's plan: it fills a field the model left empty, drops tests that were never said, normalises names to the 10 drugs, flags near-misses and out-of-range doses, and merges repeated mentions. No key: `503 key not set`. An OpenAI error or a 25 s timeout: `502`, and the UI offers a retry. Every field keeps inclusive `sourceSpan` word indexes, so its clip can be cut.
@@ -80,11 +90,11 @@ Both keys are required. Without one, its endpoints answer `503 key not set` and 
 
 ## Dependencies
 
-Figures below match the pitch deck (`deck/SCRIPT.md` and `deck/src/slides/06-stack.html`).
+Cost figures are our estimates; the deck's per-visit math is in `deck/SCRIPT.md`.
 
 | Dependency | Role | Cost | Availability risk | Fallback |
 |---|---|---|---|---|
-| **ElevenLabs Scribe v2** | Speech-to-text for Tamil / Hindi / Mandarin + English code-mix, with word timestamps | $0.22–$0.40 per audio hour (~₹1 per 2-minute visit; Starter plan ~$5/month) | API outage, price change, or credit exhaustion | None: required. `ELEVENLABS_CREDIT_CAP` (default 20000 credits) stops `/api/stt` with `429 demo budget reached` before the plan runs out. Sarvam Saaras (₹0.49/min) and Wispr Flow API (currently approval-only) fit the same `/api/stt` contract. |
+| **ElevenLabs Scribe v2 + Scribe v2 Realtime** | Live draft (realtime) and final speech-to-text for Tamil / Hindi / Mandarin + English code-mix, with word timestamps | $0.22–$0.40 per audio hour (~₹1 per 2-minute visit; Starter plan ~$5/month) | API outage, price change, or credit exhaustion | None: required. `ELEVENLABS_CREDIT_CAP` (default 20000 credits) stops `/api/stt` with `429 demo budget reached` before the plan runs out. Other STT providers can fit the same `/api/stt` contract. |
 | **OpenAI API** (`gpt-5-mini`) | The brain: plan extraction, check-in reply classification, patient answers (structured outputs) | Pay-per-use, a fraction of a cent per visit | Key missing, quota limit, or upstream latency/outage | None: required. An error shows *"Couldn't read that · try again"* with a retry. Red-flag (108) detection never depends on it. |
 | **Browser APIs** | `Web Audio API` (virtual mic, level meter, clip slicing), `MediaDevices` (mic) | $0 (runs locally in browser) | Mic permission denied | **▶ Play the clip** runs without mic access; check-in tiles (`✓ சாப்டேன்`, `⏰ அப்புறம்`, `⚠ சரியில்ல`) work without voice input. |
 | **Google Fonts** | `EB Garamond`, `Figtree`, `JetBrains Mono`, `Noto Sans Tamil`, `Noto Serif Tamil`, `Noto Sans SC` | $0 | Blocked or offline clinic network | OS fallback serif/sans/mono and system Tamil/Chinese fonts; fonts can be self-hosted as local WOFF2 files (as in `deck/index.html`). |
@@ -101,7 +111,7 @@ There is **no TTS dependency**: answers and check-in clips are cut directly from
 │   ├── mascot/            # Pixel-art mascot generator, sprite sheet, banner.gif, banner-static.png
 │   └── readme/            # App screenshots used in this README
 ├── deck/
-│   ├── sollu-deck.pdf     # 9-slide pitch deck (PDF)
+│   ├── sollu-deck.pdf     # 8-slide pitch deck (PDF)
 │   ├── index.html         # Self-contained HTML deck
 │   └── SCRIPT.md          # Spoken pitch script and sources
 ├── docs/
@@ -165,6 +175,6 @@ Copy [`.env.example`](.env.example) to `.env`; any value starting with `your-` c
 
 ## Pitch deck
 
-- PDF deck (9 slides): [`deck/sollu-deck.pdf`](deck/sollu-deck.pdf)
+- PDF deck (8 slides): [`deck/sollu-deck.pdf`](deck/sollu-deck.pdf)
 - Interactive HTML deck: [`deck/index.html`](deck/index.html)
 - Spoken script and data sources: [`deck/SCRIPT.md`](deck/SCRIPT.md)

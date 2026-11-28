@@ -1,0 +1,39 @@
+<section class="slide" id="s3">
+  <h2 data-enter>Two ElevenLabs passes: <span class="sw lt">live draft, then the exact words.</span></h2>
+  <div class="pipe">
+    <div class="node ghost" data-enter style="--t:.1"><i>🎙</i><b>Doctor talks</b><span>Any code-mix</span></div>
+    <div class="ar" data-enter style="--t:.15">→</div>
+    <div class="node card el" data-enter style="--t:.2"><em>ElevenLabs</em><b>Scribe v2 Realtime</b><span>Live draft</span></div>
+    <div class="ar" data-enter style="--t:.25">→</div>
+    <div class="node card el" data-enter style="--t:.3"><em>ElevenLabs</em><b>Scribe v2</b><span>Final in ~1.5 s</span></div>
+    <div class="ar" data-enter style="--t:.35">→</div>
+    <div class="node card" data-enter style="--t:.4"><em>OpenAI</em><b>Plan cards</b><span>Checked by rules</span></div>
+    <div class="ar" data-enter style="--t:.45">→</div>
+    <div class="node card vb" data-enter style="--t:.5"><em>No TTS</em><b>Her doctor’s voice</b><span>Cut by timestamps</span></div>
+  </div>
+  <div class="foot">
+    <div class="ghost chip" data-enter style="--t:.6"><b>Latency on screen</b><span>“Scribe v2 · final in 1.5 s”</span></div>
+    <div class="ghost chip" data-enter style="--t:.68"><b>Demo voices</b><span>ElevenLabs eleven_v3</span></div>
+    <div class="ghost chip" data-enter style="--t:.76"><b>Mandarin</b><span>Characters regrouped into words</span></div>
+  </div>
+  <aside class="notes"><b>Say</b>Under the hood it is two ElevenLabs passes. Scribe v2 Realtime streams a live draft so the doctor sees the plan forming while she talks. When she stops, batch Scribe v2 returns the accurate final with word timestamps in about one and a half seconds, and we show that latency on screen. OpenAI structured outputs turn the transcript into prescription cards, and our rule checks validate drug names and doses. The word timestamps are the trick: every card points at the exact words the doctor said, so the patient’s voice notes are cut from the doctor’s own recording, with no text-to-speech. The demo clips are ElevenLabs eleven_v3 voices.</aside>
+</section>
+
+<style>
+#s3{--field:var(--f3);color:var(--on)}
+#s3 h2{font-size:80px;max-width:1720px}
+#s3 .pipe{display:grid;grid-template-columns:1fr 40px 1fr 40px 1fr 40px 1fr 40px 1fr;align-items:stretch;margin-top:96px;gap:10px}
+#s3 .ar{align-self:center;text-align:center;font-size:46px;font-weight:700;color:#FFD38A}
+#s3 .node{padding:30px 26px;display:flex;flex-direction:column;gap:12px;min-height:340px;justify-content:center}
+#s3 .node i{font-style:normal;font-size:52px;line-height:1}
+#s3 .node em{font:600 24px/1 var(--m);font-style:normal;letter-spacing:.04em;text-transform:uppercase;color:var(--ink-2)}
+#s3 .node.el em{color:#6E4A9E}
+#s3 .node.el{box-shadow:0 0 0 4px #FFC65A inset}
+#s3 .node b{font-size:40px;line-height:1.15;font-weight:700}
+#s3 .node span{font-size:32px;line-height:1.36}
+#s3 .ghost.node span{color:var(--on-2)}
+#s3 .foot{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:80px}
+#s3 .chip{padding:24px 30px;display:flex;flex-direction:column;gap:8px}
+#s3 .chip b{font-size:34px}
+#s3 .chip span{font-size:30px;line-height:1.36;color:var(--on-2)}
+</style>
